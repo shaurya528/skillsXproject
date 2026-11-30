@@ -84,3 +84,26 @@ h1, h2, h3 {
 body:has(dialog[open]) {
   overflow: hidden;
 }
+
+/* Colours for skill categories (text colour + soft background, all AA contrast) */
+:root {
+  --cat-violet: #5b21b6;
+  --cat-violet-soft: #ede9fe;
+  --cat-rose: #9d174d;
+  --cat-rose-soft: #fce7f3;
+  --cat-cyan: #155e75;
+  --cat-cyan-soft: #cffafe;
+  --cat-orange: #9a3412;
+  --cat-orange-soft: #ffedd5;
+}
+
+@theme inline {
+  --color-cat-violet: var(--cat-violet);
+  --color-cat-violet-soft: var(--cat-violet-soft);
+  --color-cat-rose: var(--cat-rose);
+  --color-cat-rose-soft: var(--cat-rose-soft);
+  --color-cat-cyan: var(--cat-cyan);
+  --color-cat-cyan-soft: var(--cat-cyan-soft);
+  --color-cat-orange: var(--cat-orange);
+  --color-cat-orange-soft: var(--cat-orange-soft);
+}

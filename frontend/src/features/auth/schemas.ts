@@ -14,3 +14,9 @@ export const registerSchema = z.object({
   password: z.string().min(8, 'Use at least 8 characters').max(72, 'Use at most 72 characters'),
 });
 export type RegisterValues = z.infer<typeof registerSchema>;
+
+export const forgotPasswordSchema = z.object({ email: loginSchema.shape.email });
+export type ForgotPasswordValues = z.infer<typeof forgotPasswordSchema>;
+
+export const resetPasswordSchema = z.object({ password: registerSchema.shape.password });
+export type ResetPasswordValues = z.infer<typeof resetPasswordSchema>;

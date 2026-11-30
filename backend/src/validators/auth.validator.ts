@@ -17,3 +17,9 @@ export const refreshSchema = z.object({
 export const passwordResetSchema = z.object({
   email: z.string().email('Valid email required'),
 });
+export const resetPasswordSchema = z
+  .object({
+    recoveryToken: z.string().min(20, 'recoveryToken is required'),
+    password: z.string().min(8, 'Password must be at least 8 characters').max(72),
+  })
+  .strict();

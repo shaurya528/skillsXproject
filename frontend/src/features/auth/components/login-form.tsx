@@ -57,6 +57,11 @@ export function LoginForm({ next }: { next?: string }) {
           error={errors.password?.message}
           {...register('password')}
         />
+                <div className="-mt-2 text-right">
+          <Link href="/forgot-password" className="text-sm font-medium text-primary hover:underline">
+            Forgot password?
+          </Link>
+        </div>
         <Button type="submit" size="lg" className="w-full" loading={isSubmitting || redirecting}>
           Log in
         </Button>

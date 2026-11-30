@@ -12,7 +12,7 @@ type Context = { params: Promise<{ path: string[] }> };
 
 // Letters, digits, - and _ only: ids, words and names like "required-skills"
 const SEGMENT = /^[A-Za-z0-9_-]+$/;
-const PUBLIC_AUTH_PATH = 'auth/password-reset-requests';
+const PUBLIC_AUTH_PATHS = ['auth/password-reset-requests', 'auth/password-resets'];
 
 // A browser POST from another website sends a different Origin
 function isSameOrigin(request: Request) {
@@ -61,7 +61,7 @@ async function handle(request: Request, { params }: Context) {
   const joined = path.join('/');
 
   // Auth calls carry tokens, so they must only go through our own handlers
-  if (joined === 'auth' || (joined.startsWith('auth/') && joined !== PUBLIC_AUTH_PATH)) {
+  if (joined === 'auth' || (joined.startsWith('auth/') && !PUBLIC_AUTH_PATHS.includes(joined))) {
     return jsonError(404, 'NOT_FOUND', 'Route not found');
   }
 

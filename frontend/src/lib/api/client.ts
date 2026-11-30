@@ -85,3 +85,6 @@ export const api = createClient('/api/backend', { redirectOnUnauthorized: true }
 
 // For login, register and logout: calls /api/auth/..., a 401 here just means "wrong password"
 export const authApi = createClient('/api/auth', { redirectOnUnauthorized: false });
+
+// For public calls (password reset): a 401 is shown to the person, it does not send them to login
+export const publicApi = createClient('/api/backend', { redirectOnUnauthorized: false });
