@@ -43,3 +43,12 @@ export interface Project {
 export interface MyProject extends Project {
   myRole: 'lead' | 'member';
 }
+
+// One person on a team, as GET /projects/:id/members returns it
+export interface Member {
+  userId: string;
+  name: string;
+  major: string | null;
+  role: string; // 'lead' or 'member'
+  joinedAt: string;
+}

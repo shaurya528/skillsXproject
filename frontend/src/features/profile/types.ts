@@ -24,3 +24,6 @@ export interface MeResponse {
   skills: Skill[];
   contact: Contact;
 }
+
+// Where a form is shown: in Settings, or in the first-time setup
+export type FormVariant = 'settings' | 'onboarding';

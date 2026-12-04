@@ -8,7 +8,6 @@ import { Button } from '@/components/ui/button';
 import { FormAlert } from '@/components/ui/form-alert';
 import { Input } from '@/components/ui/input';
 import { signUp } from '@/features/auth/api';
-import { getSafeNext } from '@/features/auth/next-url';
 import { registerSchema, type RegisterValues } from '@/features/auth/schemas';
 import { ApiError } from '@/lib/api/errors';
 
@@ -28,7 +27,9 @@ export function RegisterForm({ next }: { next?: string }) {
     try {
       const result = await signUp(values);
       setRedirecting(true);
-      window.location.assign(result.loggedIn ? getSafeNext(next) : '/login');
+      // New accounts start with the short setup, then continue to where they were going
+      const onboarding = next ? `/onboarding?next=${encodeURIComponent(next)}` : '/onboarding';
+      window.location.assign(result.loggedIn ? onboarding : '/login');
     } catch (error) {
       // 409 means this email already has an account: show it on the email field
       if (error instanceof ApiError && error.status === 409) {

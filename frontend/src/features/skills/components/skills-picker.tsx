@@ -97,6 +97,10 @@ export function SkillsPicker({ value, onChange, max = 30 }: SkillsPickerProps) {
           placeholder="Search skills, for example React"
           value={search}
           onChange={(event) => setSearch(event.target.value)}
+          onKeyDown={(event) => {
+            // Enter must not submit a form that contains the picker
+            if (event.key === 'Enter') event.preventDefault();
+          }}
           className={cn(controlClasses(false), 'h-11 pl-10')}
         />
       </div>

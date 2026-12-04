@@ -6,13 +6,12 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Lock } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
 import { FormAlert } from '@/components/ui/form-alert';
 import { Input } from '@/components/ui/input';
 import { ApiError } from '@/lib/api/errors';
 import { useUpdateContact } from '../hooks';
 import { contactSchema, toContactPayload, type ContactValues } from '../schemas';
-import type { Contact } from '../types';
+import type { Contact, FormVariant } from '../types';
 
 const toValues = (contact: Contact): ContactValues => ({
   contactEmail: contact.contactEmail ?? '',
@@ -20,7 +19,13 @@ const toValues = (contact: Contact): ContactValues => ({
   phone: contact.phone ?? '',
 });
 
-export function ContactForm({ contact }: { contact: Contact }) {
+interface ContactFormProps {
+  contact: Contact;
+  variant?: FormVariant;
+  onDone?: () => void;
+}
+
+export function ContactForm({ contact, variant = 'settings', onDone }: ContactFormProps) {
   const [formError, setFormError] = useState<string | null>(null);
   const update = useUpdateContact();
 
@@ -36,10 +41,17 @@ export function ContactForm({ contact }: { contact: Contact }) {
 
   async function onSubmit(values: ContactValues) {
     setFormError(null);
+
+    if (variant === 'onboarding' && !isDirty) {
+      onDone?.();
+      return;
+    }
+
     try {
       const saved = await update.mutateAsync(toContactPayload(values));
       reset(toValues(saved));
       toast.success('Contact details saved');
+      onDone?.();
     } catch (error) {
       setFormError(
         error instanceof ApiError ? error.message : 'Something went wrong. Please try again.'
@@ -48,7 +60,7 @@ export function ContactForm({ contact }: { contact: Contact }) {
   }
 
   return (
-    <Card className="sm:p-6">
+    <>
       <div className="mb-5 flex gap-3 rounded-xl border border-border bg-surface-muted p-4 text-sm">
         <Lock className="mt-0.5 h-4 w-4 shrink-0 text-ink-muted" aria-hidden />
         <p className="text-ink-muted">
@@ -65,7 +77,7 @@ export function ContactForm({ contact }: { contact: Contact }) {
           label="Contact email"
           type="email"
           inputMode="email"
-          hint="It can be different from the email you log in with."
+          hint="We started with the email you signed up with. Change it if teammates should use another."
           error={errors.contactEmail?.message}
           {...register('contactEmail')}
         />
@@ -89,12 +101,12 @@ export function ContactForm({ contact }: { contact: Contact }) {
           type="submit"
           size="lg"
           className="w-full sm:w-auto"
-          disabled={!isDirty}
+          disabled={variant === 'settings' && !isDirty}
           loading={update.isPending}
         >
-          Save contact details
+          {variant === 'onboarding' ? 'Save and continue' : 'Save contact details'}
         </Button>
       </form>
-    </Card>
+    </>
   );
 }

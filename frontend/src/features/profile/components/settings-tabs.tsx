@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { TriangleAlert } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Skeleton } from '@/components/ui/skeleton';
 import { TabPanel, Tabs } from '@/components/ui/tabs';
@@ -49,13 +50,19 @@ export function SettingsTabs({ initialTab }: { initialTab: SettingsTab }) {
   return (
     <Tabs items={TAB_ITEMS} value={tab} onValueChange={onTabChange} className="max-w-2xl">
       <TabPanel value="profile">
-        <ProfileForm profile={data.profile} />
+        <Card className="sm:p-6">
+          <ProfileForm profile={data.profile} />
+        </Card>
       </TabPanel>
       <TabPanel value="skills">
-        <SkillsForm skills={data.skills} />
+        <Card className="sm:p-6">
+          <SkillsForm skills={data.skills} />
+        </Card>
       </TabPanel>
       <TabPanel value="contact">
-        <ContactForm contact={data.contact} />
+        <Card className="sm:p-6">
+          <ContactForm contact={data.contact} />
+        </Card>
       </TabPanel>
     </Tabs>
   );

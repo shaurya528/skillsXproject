@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { MobileTabBar } from './mobile-tab-bar';
 import { Navbar } from './navbar';
+import { Suspense } from "react";
 
 export function AppShell({ children }: { children: ReactNode }) {
   return (
@@ -11,11 +12,15 @@ export function AppShell({ children }: { children: ReactNode }) {
       >
         Skip to content
       </a>
+      <Suspense fallback={null}>
       <Navbar />
+      </Suspense>
       <main id="main" className="mx-auto w-full max-w-6xl px-4 pb-28 pt-6 md:pb-12 md:pt-8">
         {children}
       </main>
-      <MobileTabBar />
+      <Suspense fallback={null}>
+        <MobileTabBar />
+      </Suspense>
     </>
   );
 }
