@@ -9,6 +9,7 @@ import { Button, buttonStyles } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useMe } from '@/features/profile/hooks';
+import { LeaveTeamButton } from '@/features/projects/components/leave-team-button';
 import { useProjectMembers } from '@/features/projects/hooks';
 import type { Project, ProjectStatus } from '@/features/projects/types';
 import { cn } from '@/lib/utils';
@@ -95,6 +96,7 @@ export function ProjectApplyPanel({ project }: { project: Project }) {
       <Card>
         <PanelHeading icon={Users}>You are on this team</PanelHeading>
         <p className="mt-2 text-sm text-ink-muted">You joined this project. Welcome aboard.</p>
+        <LeaveTeamButton project={project} userId={myId} />
       </Card>
     );
   }

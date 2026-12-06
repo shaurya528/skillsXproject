@@ -6,10 +6,13 @@ import { Button, buttonStyles } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
 import { useMe } from '@/features/profile/hooks';
+import { DeleteProjectCard } from '@/features/projects/components/delete-project-card';
 import { ProjectDetailSkeleton } from '@/features/projects/components/project-detail-skeleton';
 import { ProjectDetailsForm } from '@/features/projects/components/project-details-form';
+import { RecruitmentCard } from '@/features/projects/components/recruitment-card';
 import { RequiredSkillsForm } from '@/features/projects/components/required-skills-form';
 import { StageBadge, StatusBadge } from '@/features/projects/components/status-badges';
+import { TeamCard } from '@/features/projects/components/team-card';
 import { useProject } from '@/features/projects/hooks';
 import { ApiError } from '@/lib/api/errors';
 
@@ -96,8 +99,18 @@ export function ManagePage({ projectId }: { projectId: string }) {
           <StageBadge stage={data.stage} />
         </div>
         <h1 className="text-3xl font-bold leading-tight">Manage {data.title}</h1>
-        <p className="text-ink-muted">Edit the details and the skills you are looking for.</p>
+        <p className="text-ink-muted">
+          Control recruiting, edit the details and the skills you are looking for.
+        </p>
       </header>
+
+      <section aria-label="Recruitment">
+        <RecruitmentCard project={data} />
+      </section>
+
+      <section aria-label="Team">
+        <TeamCard project={data} />
+      </section>
 
       <section aria-labelledby="details-heading">
         <Card className="sm:p-6">
@@ -118,6 +131,10 @@ export function ManagePage({ projectId }: { projectId: string }) {
           </p>
           <RequiredSkillsForm project={data} />
         </Card>
+      </section>
+
+      <section aria-label="Delete project">
+        <DeleteProjectCard project={data} />
       </section>
     </div>
   );
