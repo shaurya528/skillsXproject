@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { Avatar } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
@@ -32,7 +33,12 @@ export function ProjectTeam({ project }: { project: Project }) {
             <li key={member.userId} className="flex items-center gap-3">
               <Avatar name={member.name} size="sm" />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium">{member.name}</p>
+                <Link
+                  href={`/users/${member.userId}`}
+                  className="block truncate text-sm font-medium hover:text-primary hover:underline"
+                >
+                  {member.name}
+                </Link>
                 {member.major && <p className="truncate text-xs text-ink-muted">{member.major}</p>}
               </div>
               {member.role === 'lead' && <Badge tone="primary">Lead</Badge>}

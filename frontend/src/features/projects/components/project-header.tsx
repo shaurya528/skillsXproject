@@ -31,7 +31,13 @@ export function ProjectHeader({ project }: { project: Project }) {
         <Avatar name={project.owner.name} />
         <div className="text-sm">
           <p className="font-medium">
-            Led by {project.owner.name}
+            Led by{' '}
+            <Link
+              href={`/users/${project.ownerId}`}
+              className="hover:text-primary hover:underline"
+            >
+              {project.owner.name}
+            </Link>
             {ownerDetails && <span className="font-normal text-ink-muted"> · {ownerDetails}</span>}
           </p>
           <p className="text-ink-muted">Posted {formatDate(project.createdAt)}</p>

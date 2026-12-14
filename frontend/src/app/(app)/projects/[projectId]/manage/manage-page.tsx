@@ -5,6 +5,8 @@ import { ArrowLeft, Lock, SearchX, TriangleAlert } from 'lucide-react';
 import { Button, buttonStyles } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
+import { ProjectApplications } from '@/features/applications/components/project-applications';
+import { ProjectInvitations } from '@/features/invitations/components/project-invitations';
 import { useMe } from '@/features/profile/hooks';
 import { DeleteProjectCard } from '@/features/projects/components/delete-project-card';
 import { ProjectDetailSkeleton } from '@/features/projects/components/project-detail-skeleton';
@@ -106,6 +108,14 @@ export function ManagePage({ projectId }: { projectId: string }) {
 
       <section aria-label="Recruitment">
         <RecruitmentCard project={data} />
+      </section>
+
+      <section aria-label="Applications">
+        <ProjectApplications project={data} />
+      </section>
+
+      <section aria-label="Invitations">
+        <ProjectInvitations project={data} />
       </section>
 
       <section aria-label="Team">

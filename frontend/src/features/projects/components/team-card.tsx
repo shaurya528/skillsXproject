@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { Avatar } from '@/components/ui/avatar';
@@ -67,7 +68,12 @@ export function TeamCard({ project }: { project: Project }) {
               <li key={member.userId} className="flex items-center gap-3">
                 <Avatar name={member.name} />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-medium">{member.name}</p>
+                  <Link
+                    href={`/users/${member.userId}`}
+                    className="block truncate font-medium hover:text-primary hover:underline"
+                  >
+                    {member.name}
+                  </Link>
                   {member.major && <p className="truncate text-sm text-ink-muted">{member.major}</p>}
                 </div>
                 {member.role === 'lead' ? (

@@ -2,7 +2,7 @@ import { api, type Query } from '@/lib/api/client';
 import type { Paginated } from '@/lib/api/types';
 import type { Skill } from '@/features/skills/types';
 import type { CreateProjectPayload, UpdateProjectPayload } from './schemas';
-import type { Member, Project, ProjectStatus } from './types';
+import type { Member, MyProject, Project, ProjectStatus } from './types';
 
 // The feed: only projects that are open for recruiting
 export const searchProjects = (query: Query) =>
@@ -32,3 +32,7 @@ export const deleteProject = (id: string) => api.delete(`/projects/${id}`);
 // The lead removes a member, or a member leaves (their own id)
 export const removeMember = (projectId: string, userId: string) =>
   api.delete(`/projects/${projectId}/members/${userId}`);
+
+// The projects I lead or joined (GET /users/me/projects)
+export const listMyProjects = (query: Query) =>
+  api.get<Paginated<MyProject>>('/users/me/projects', { query });

@@ -15,6 +15,7 @@ import type { Project, ProjectStatus } from '@/features/projects/types';
 import { cn } from '@/lib/utils';
 import { usePendingApplicationFor } from '../hooks';
 import { ApplyDialog } from './apply-dialog';
+import { WithdrawButton } from './withdraw-button';
 
 // What to say when the project is not recruiting
 const NOT_OPEN_TEXT: Record<ProjectStatus, string> = {
@@ -117,6 +118,12 @@ export function ProjectApplyPanel({ project }: { project: Project }) {
         >
           View my applications
         </Link>
+        <WithdrawButton
+          applicationId={application.id}
+          projectTitle={project.title}
+          variant="ghost"
+          className="mt-2 w-full"
+        />
       </Card>
     );
   }

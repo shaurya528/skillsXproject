@@ -63,14 +63,14 @@ export function DashboardView() {
             icon={Mail}
             label="Invitations for you"
             value={data.invitations.receivedPending}
-            href="/invitations"
+            href="/invitations?status=pending"
             needsAction
           />
           <StatCard
             icon={Hourglass}
             label="Your applications waiting"
             value={data.applications.sentPending}
-            href="/applications"
+            href="/applications?status=pending"
           />
           <StatCard
             icon={Send}

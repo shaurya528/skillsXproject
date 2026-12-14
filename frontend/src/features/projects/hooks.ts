@@ -1,6 +1,7 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { dashboardKeys } from '@/features/dashboard/hooks';
 import { ApiError } from '@/lib/api/errors';
+import type { Query } from '@/lib/api/client';
 import {
   changeProjectStatus,
   createProject,
@@ -11,6 +12,7 @@ import {
   replaceRequiredSkills,
   searchProjects,
   updateProject,
+  listMyProjects
 } from './api';
 import { toApiQuery, type ProjectFilters } from './filters';
 import type { UpdateProjectPayload } from './schemas';
@@ -22,6 +24,7 @@ export const projectKeys = {
   list: (query: object) => ['projects', 'list', query] as const,
   detail: (id: string) => ['projects', 'detail', id] as const,
   members: (id: string) => ['projects', 'members', id] as const,
+  mine: (query: object) => ['projects', 'mine', query] as const,
 };
 
 // The feed for these filters. While the next page loads, the previous one stays on screen.
@@ -139,4 +142,9 @@ export function useRemoveMember(projectId: string) {
       }
     },
   });
+}
+
+// The projects I lead or joined, for example to choose one to invite someone to
+export function useMyProjects(query: Query) {
+  return useQuery({ queryKey: projectKeys.mine(query), queryFn: () => listMyProjects(query) });
 }
