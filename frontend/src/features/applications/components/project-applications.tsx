@@ -58,7 +58,10 @@ function ApplicationsList({ project, status }: { project: Project; status: Appli
       await decide.mutateAsync({ id: decision.application.id, status: decision.status });
       const name = decision.application.applicant?.name ?? 'The student';
       toast.success(
-        decision.status === 'accepted' ? `${name} joined your team` : `${name} was rejected`
+        decision.status === 'accepted' ? `${name} joined your team` : `${name} was rejected`,
+        decision.status === 'accepted'
+          ? { description: 'Their contact details are now visible on their profile.' }
+          : undefined
       );
       setDecision(null);
     } catch (caught) {

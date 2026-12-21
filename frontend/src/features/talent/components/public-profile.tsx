@@ -1,19 +1,19 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { ExternalLink, Lock } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { Avatar } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { buttonStyles } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { SkillChip } from '@/features/skills/components/skill-chip';
 import { safeHttpUrl } from '@/lib/utils';
 import type { Talent } from '../types';
+import { ContactPanel } from './contact-panel';
 
 interface PublicProfileProps {
   person: Talent;
   isMe: boolean;
-  children?: ReactNode; // actions shown next to the profile (inviting, contact details)
+  children?: ReactNode; // actions shown next to the profile (for example the invite card)
 }
 
 function ProfileLink({ label, url }: { label: string; url: string | null }) {
@@ -104,16 +104,7 @@ export function PublicProfile({ person, isMe, children }: PublicProfileProps) {
 
         <div className="space-y-6">
           {children}
-          <Card>
-            <h2 className="flex items-center gap-2 text-lg font-semibold">
-              <Lock className="h-5 w-5 text-ink-muted" aria-hidden />
-              Contact details
-            </h2>
-            <p className="mt-2 text-sm text-ink-muted">
-              Contact details are private. They are shared only between people who are on the same
-              team.
-            </p>
-          </Card>
+          <ContactPanel userId={person.id} name={person.name} isMe={isMe} />
         </div>
       </div>
     </article>

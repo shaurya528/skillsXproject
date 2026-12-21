@@ -171,7 +171,10 @@ function InvitationsList({ tab }: { tab: InvitationsTab }) {
       await respond.mutateAsync({ id: answer.invitation.id, status: answer.status });
       const title = answer.invitation.project?.title ?? 'the project';
       toast.success(
-        answer.status === 'accepted' ? `You joined ${title}` : 'Invitation declined'
+        answer.status === 'accepted' ? `You joined ${title}` : 'Invitation declined',
+        answer.status === 'accepted'
+          ? { description: 'The lead\u2019s contact details are now visible on their profile.' }
+          : undefined
       );
       setAnswer(null);
     } catch (caught) {

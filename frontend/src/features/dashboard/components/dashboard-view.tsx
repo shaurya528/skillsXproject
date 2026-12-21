@@ -82,7 +82,7 @@ export function DashboardView() {
         {unread > 0 && (
           <p className="mt-3 text-sm text-ink-muted">
             You have {unread} unread notification{unread === 1 ? '' : 's'}.{' '}
-            <Link href="/notifications" className="font-medium text-primary hover:underline">
+            <Link href="/notifications?filter=unread" className="font-medium text-primary hover:underline">
               View them
             </Link>
           </p>
