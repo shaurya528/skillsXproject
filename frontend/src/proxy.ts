@@ -6,6 +6,14 @@ const AUTH_PAGES = ['/login', '/register', '/forgot-password'];
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const hasSession = request.cookies.has(REFRESH_COOKIE) || request.cookies.has(ACCESS_COOKIE);
+
+  // The home page is for visitors. People who are logged in go straight to their dashboard.
+  if (pathname === '/') {
+    return hasSession
+      ? NextResponse.redirect(new URL('/dashboard', request.url))
+      : NextResponse.next();
+  }
+
   const isAuthPage = AUTH_PAGES.includes(pathname);
 
   // Logged out, asking for a private page: go to login and remember where
@@ -23,9 +31,10 @@ export function proxy(request: NextRequest) {
   return NextResponse.next();
 }
 
-// Only these URLs pass through the guard. Home, /design and /api stay untouched.
+// Only these URLs pass through the guard. /design, /reset-password and /api stay untouched.
 export const config = {
   matcher: [
+    '/',
     '/dashboard/:path*',
     '/onboarding/:path*',
     '/projects/:path*',

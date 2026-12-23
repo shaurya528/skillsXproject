@@ -15,10 +15,7 @@ async function RegisterFormWithNext({ searchParams }: { searchParams: SearchPara
 export default function RegisterPage({ searchParams }: { searchParams: SearchParams }) {
   return (
     <>
-      <h1 className="text-2xl font-bold">Create your account</h1>
-      <p className="mt-1 text-sm text-ink-muted">
-        Showcase your skills and join projects that need them.
-      </p>
+     
       <div className="mt-6">
         <Suspense fallback={<AuthFormSkeleton fields={3} />}>
           <RegisterFormWithNext searchParams={searchParams} />

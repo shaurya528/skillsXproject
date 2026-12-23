@@ -16,8 +16,7 @@ async function LoginFormWithNext({ searchParams }: { searchParams: SearchParams 
 export default function LoginPage({ searchParams }: { searchParams: SearchParams }) {
   return (
     <>
-      <h1 className="text-2xl font-bold">Welcome back</h1>
-      <p className="mt-1 text-sm text-ink-muted">Log in to find teammates and projects.</p>
+     
       <div className="mt-6">
         <Suspense fallback={<AuthFormSkeleton fields={2} />}>
           <LoginFormWithNext searchParams={searchParams} />
